@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Антидождь | Главная</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap');
+
+        :root {
+            --mint: #C4E8D1;
+            --blue: #2B4570;
+            --gray: #F4F4F6;
+            --pink: #F9E0E8;
+            --white: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--gray);
+            color: var(--blue);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 5%;
+            background-color: var(--white);
+            border-bottom: 2px solid var(--mint);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: var(--blue);
+            font-weight: 400;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #E8A5B9;
+        }
+
+        .cart-icon {
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .cart-icon:hover {
+            color: var(--mint);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            min-height: 70vh;
+            padding: 0 20px;
+
+            background: linear-gradient(135deg, rgba(196, 232, 209, 0.6), rgba(249, 224, 232, 0.5)), url('hero_banner.png') center/cover no-repeat;
+
+            color: var(--blue);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 400;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            font-weight: 300;
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 40px;
+            background-color: var(--mint);
+            color: var(--blue);
+            text-decoration: none;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(196, 232, 209, 0.4);
+        }
+
+        .btn:hover {
+            background-color: var(--pink);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(249, 224, 232, 0.6);
+        }
+
+        /* Concept Section */
+        .concept {
+            padding: 80px 5%;
+            text-align: center;
+            background-color: var(--white); /* Убран розовый, возвращен белый фон */
+        }
+
+        .concept h2 {
+            font-size: 2rem;
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+
+        .concept p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 300;
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+        /* Categories */
+        .categories {
+            padding: 80px 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            background-color: var(--gray); /* Серый фон секции для мягкого контраста */
+        }
+
+        .category-card {
+            background-color: var(--white);
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            text-decoration: none;
+            color: var(--blue);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(43, 69, 112, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(43, 69, 112, 0.1);
+        }
+
+        .cat-shoes { 
+            background: linear-gradient(to top, rgba(249, 224, 232, 0.95), rgba(249, 224, 232, 0.05)), url('shoes.png') center/cover no-repeat; 
+        }
+        .cat-clothes { 
+            background: linear-gradient(to top, rgba(196, 232, 209, 0.95), rgba(196, 232, 209, 0.05)), url('clothes.png') center/cover no-repeat; 
+        }
+        .cat-accessories { 
+            background: linear-gradient(to top, rgba(244, 244, 246, 0.95), rgba(244, 244, 246, 0.05)), url('umbrella.png') center/cover no-repeat; 
+        }
+
+        .category-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            z-index: 2;
+        }
+
+        .category-card span {
+            font-size: 0.9rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 2;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            background-color: var(--blue);
+            color: var(--white);
+            margin-top: auto;
+            border-top: 4px solid var(--mint);
+        }
+
+        footer p {
+            font-weight: 300;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">RainChic</div>
+        <nav>
+            <a href="catalog.html">Обувь</a>
+            <a href="catalog.html">Одежда</a>
+            <a href="catalog.html">Аксессуары</a>
+        </nav>
+        <div class="cart-icon">КОРЗИНА (0)</div>
+    </header>
+
+    <section class="hero">
+        <h1>ЯРКИЙ КОМФОРТ<br>В ЛЮБУЮ ПОГОДУ</h1>
+        <p>Меняем восприятие дождя. От серости и слякоти — к стильной, модной и сухой реальности.</p>
+        <a href="catalog.html" class="btn">Смотреть коллекцию</a>
+    </section>
+
+    <section class="concept">
+        <h2>Антидождь</h2>
+        <p>Наш бренд создан для женщин, которые не хотят выбирать между стилем и комфортом. Забудьте о скучных зонтах и громоздких сапогах.</p>
+    </section>
+
+    <section class="categories">
+        <a href="catalog.html" class="category-card cat-shoes">
+            <h3>Обувь</h3>
+            <span>Резиновые сапоги</span>
+        </a>
+        <a href="catalog.html" class="category-card cat-clothes">
+            <h3>Одежда</h3>
+            <span>Плащи и дождевики</span>
+        </a>
+        <a href="catalog.html" class="category-card cat-accessories">
+            <h3>Аксессуары</h3>
+            <span>Зонты и резинки</span>
+        </a>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 RainChic. Все права защищены. Дизайн концепт.</p>
+    </footer>
+</body>
+</html>
